@@ -27,6 +27,14 @@
         <label for="size">Project size</label>
         <select id="size"><option value="0">Small</option><option value="1" selected>Medium</option><option value="2">Large</option></select>
         <p class="hint" id="scope"></p>
+        <fieldset aria-describedby="estimate-error">
+          <legend>Estimated hours</legend>
+          <div class="quote-fields">
+            <div><label for="min-hours">Minimum</label><input id="min-hours" type="number" step="any" inputmode="decimal" required></div>
+            <div><label for="max-hours">Maximum</label><input id="max-hours" type="number" step="any" inputmode="decimal" required></div>
+          </div>
+          <p class="hint" id="estimate-error" role="status" hidden></p>
+        </fieldset>
         <label for="notes">Project scope <span>Optional</span></label>
         <textarea id="notes" rows="3" maxlength="2000" placeholder="Add deliverables or details to include in the quote"></textarea>
       </form>
@@ -40,6 +48,7 @@
       </article>
       <article class="card message">
         <h2>Client quote</h2>
+        <p class="hint" id="original-quote" hidden></p>
         <div class="quote-fields">
           <div><label for="mode">Quote format</label><select id="mode"><option value="range">Price range</option><option value="fixed">Fixed price</option></select></div>
           <div><label for="currency">Quote currency</label><select id="currency" aria-describedby="currency-status"><option value="auto">Client currency</option><option value="USD">US dollar (USD)</option></select></div>
