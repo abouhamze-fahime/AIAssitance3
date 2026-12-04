@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Studio · AI Consulting</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="shell bar">
+  <a class="brand" href="#estimate"><span class="logo" aria-hidden="true">✦</span> Quote Studio</a>
+  <nav aria-label="Workspace"><a href="#estimate" aria-current="page">Estimator</a><a href="#history">Saved quotes</a><a href="#rates">Exchange rates</a></nav>
+</div></header>
+<main class="shell">
+<section id="estimate" aria-labelledby="estimate-title">
+  <div class="intro"><div><p class="eyebrow">AI CONSULTING WORKSPACE</p><h1 id="estimate-title">Project estimator</h1><p class="lede">Scope a project, price it in your client’s currency, and prepare a quote.</p></div><div class="rate-pill"><span>Hourly rate</span><strong>$30.00 USD</strong></div></div>
+  <div class="work">
+    <article class="card details">
+      <h2>Project details</h2>
+      <form id="project">
+        <label for="client">Client name <span>Optional</span></label>
+        <input id="client" maxlength="100" placeholder="e.g. Alex Morgan">
+        <label for="country">Country of residence</label>
+        <select id="country" required><option value="">Select a country</option></select>
+        <fieldset><legend>Project type</legend><div class="types" id="types"></div></fieldset>
+        <label for="size">Project size</label>
+        <select id="size"><option value="0">Small</option><option value="1" selected>Medium</option><option value="2">Large</option></select>
+        <p class="hint" id="scope"></p>
+        <label for="notes">Project scope <span>Optional</span></label>
+        <textarea id="notes" rows="3" maxlength="2000" placeholder="Add deliverables or details to include in the quote"></textarea>
+      </form>
+    </article>
+    <div class="output">
+      <article class="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Estimated labor</h2>
+        <div class="amount" id="usd-range"></div>
+        <p class="hours" id="hours"></p>
+        <div class="conversion"><span id="local-label">Client currency</span><strong id="local-range"></strong><small id="local-status"></small></div>
+      </article>
+      <article class="card message">
+        <h2>Client quote</h2>
+        <div class="quote-fields">
+          <div><label for="mode">Quote format</label><select id="mode"><option value="range">Price range</option><option value="fixed">Fixed price</option></select></div>
+          <div><label for="currency">Quote currency</label><select id="currency" aria-describedby="currency-status"><option value="auto">Client currency</option><option value="USD">US dollar (USD)</option></select></div>
+        </div>
+        <p class="hint" id="currency-status" hidden></p>
+        <div id="fixed-row" hidden><label for="fixed">Final price (USD)</label><input id="fixed" type="number" min="0.01" max="1000000000" step="0.01" inputmode="decimal" placeholder="Enter your final USD price"></div>
+        <label for="preview">Message preview</label>
+        <textarea id="preview" rows="6" readonly></textarea>
+        <div class="actions"><button type="button" class="primary" id="copy">Copy message</button><button type="button" id="save">Save quote</button></div>
+        <p role="status" id="feedback" class="hint"></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="history" hidden aria-labelledby="history-title">
+  <div class="intro"><div><h1 id="history-title">Saved quotes</h1><p class="lede">Revisit the quotes you’ve saved on this browser.</p></div><a class="button primary" href="#estimate">Open estimator</a></div>
+  <div class="card" id="saved-list"></div><p class="hint" role="status" id="history-status"></p>
+</section>
+<section id="rates" hidden aria-labelledby="rates-title">
+  <div class="intro"><div><h1 id="rates-title">Exchange rates</h1><p class="lede">Browse the daily rates used to convert your USD estimates.</p></div><button id="refresh" type="button">Refresh rates</button></div>
+  <div class="card rate-card"><div class="table-head"><div><h2>Currency table</h2><p class="hint" id="rate-status" role="status"></p></div><div><label for="search">Find a currency</label><input id="search" type="search" placeholder="Search name or code"></div></div>
+  <div class="table-scroll"><table><thead><tr><th scope="col">Currency</th><th scope="col">Units per 1 USD</th><th scope="col">USD per 1 unit</th></tr></thead><tbody id="rate-rows"></tbody></table></div>
+  <p class="hint"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates by Exchange Rate API</a></p></div>
+</section>
+</main>
+<footer class="shell">Quote Studio <span>Quotes are stored in this browser.</span></footer>
+</body>
+</html>
